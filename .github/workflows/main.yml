@@ -28,6 +28,8 @@ jobs:
       - name: Render MP4
         run: |
           mkdir -p out
+          cp src/src/Root.tsx src/src/src/Root.tsx
+          cp src/SpotifyPromo.tsx src/src/src/SpotifyPromo.tsx
           npx remotion render src/src/src/index.ts SpotifyPromo out/SpotifyPromo.mp4 --codec=h264
 
       - name: Upload rendered MP4
