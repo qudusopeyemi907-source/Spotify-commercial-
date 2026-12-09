@@ -1,4 +1,0 @@
-      - name: Render MP4
-        run: |
-          mkdir -p out
-          npx remotion render src/index.ts SpotifyPromo out/SpotifyPromo.mp4 --codec=h264
