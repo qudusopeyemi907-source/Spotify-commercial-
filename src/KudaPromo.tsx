@@ -1,8 +1,10 @@
 import React from 'react';
 import {
   AbsoluteFill,
+  Audio,
   interpolate,
   spring,
+  staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
@@ -15,13 +17,6 @@ const KUDA_LIGHT_PURPLE = '#EFE8F8';
 export const KudaPromo: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-
-  // Scene timings (22s total = 660 frames @ 30fps)
-  // Scene 1: 0 - 95 (Brand Hook)
-  // Scene 2: 90 - 205 (Phone + Credit Alert Notification)
-  // Scene 3: 200 - 435 (Kuda Dashboard + 25 Free Transfers)
-  // Scene 4: 430 - 545 (Kinetic Statement)
-  // Scene 5: 540 - 660 (End Card)
 
   // --- Scene 1 Animations ---
   const s1Opacity = interpolate(frame, [0, 15, 80, 95], [0, 1, 1, 0], {
@@ -85,15 +80,7 @@ export const KudaPromo: React.FC = () => {
     fps,
     config: { damping: 13, stiffness: 110 },
   });
-import {
-  AbsoluteFill,
-  Audio,
-  interpolate,
-  spring,
-  staticFile,
-  useCurrentFrame,
-  useVideoConfig,
-} from 'remotion';
+
   return (
     <AbsoluteFill
       style={{
@@ -102,7 +89,9 @@ import {
           '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
         overflow: 'hidden',
       }}
-    >      <Audio src={staticFile('voiceover.mp3')} />
+    >
+      <Audio src={staticFile('voiceover.mp3')} />
+
       {/* Ambient Radial Glow */}
       <div
         style={{
