@@ -20,9 +20,8 @@ jobs:
 
       - name: Copy composition files into nested src
         run: |
-          cp src/SpotifyPromo.tsx src/src/src/SpotifyPromo.tsx
-          cp src/KudaPromo.tsx src/src/src/KudaPromo.tsx
-          cp src/src/Root.tsx src/src/src/Root.tsx
+          find . -name "KudaPromo.tsx" -exec cp {} src/src/src/KudaPromo.tsx \; 2>/dev/null || true
+          find . -name "Root.tsx" -exec cp {} src/src/src/Root.tsx \; 2>/dev/null || true
 
       - name: Render KudaPromo MP4
         run: npx remotion render src/src/src/index.ts KudaPromo out/KudaPromo.mp4
