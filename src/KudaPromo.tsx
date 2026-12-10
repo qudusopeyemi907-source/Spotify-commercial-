@@ -85,7 +85,15 @@ export const KudaPromo: React.FC = () => {
     fps,
     config: { damping: 13, stiffness: 110 },
   });
-
+import {
+  AbsoluteFill,
+  Audio,
+  interpolate,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
   return (
     <AbsoluteFill
       style={{
@@ -94,7 +102,7 @@ export const KudaPromo: React.FC = () => {
           '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
         overflow: 'hidden',
       }}
-    >
+    >      <Audio src={staticFile('voiceover.mp3')} />
       {/* Ambient Radial Glow */}
       <div
         style={{
