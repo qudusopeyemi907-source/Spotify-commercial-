@@ -1,39 +1,34 @@
 name: Render Remotion MP4
 
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
   render:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      actions: read
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: 20
 
       - name: Install dependencies
         run: npm install
 
-      - name: Render MP4
+      - name: Copy composition files into nested src
         run: |
-          mkdir -p out
-          cp src/src/Root.tsx src/src/src/Root.tsx
           cp src/SpotifyPromo.tsx src/src/src/SpotifyPromo.tsx
-          npx remotion render src/src/src/index.ts SpotifyPromo out/SpotifyPromo.mp4 --codec=h264
+          cp src/KudaPromo.tsx src/src/src/KudaPromo.tsx
+          cp src/src/Root.tsx src/src/src/Root.tsx
 
-      - name: Upload rendered MP4
+      - name: Render KudaPromo MP4
+        run: npx remotion render src/src/src/index.ts KudaPromo out/KudaPromo.mp4
+
+      - name: Upload MP4 Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: spotify-promo-mp4
-          path: out/SpotifyPromo.mp4
+          name: kuda-promo-mp4
+          path: out/KudaPromo.mp4
