@@ -15,8 +15,14 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install dependencies
+      - name: Install Node dependencies
         run: npm install
+
+      - name: Generate Voiceover MP3
+        run: |
+          pip install edge-tts
+          mkdir -p public
+          edge-tts --voice en-NG-AbeoNeural --rate="+5%" --text "Banking without the wahala. Money made simple. Get instant credit alerts the second money lands, and enjoy twenty-five free transfers every single month with zero hidden fees. Zero fees. Instant alerts. Kuda. The money app for Africans." --write-media public/voiceover.mp3
 
       - name: Copy composition files into nested src
         run: |
